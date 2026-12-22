@@ -1,0 +1,65 @@
+error: `#[min_length]` takes a number: `#[min_length(8)]`
+ --> tests/ui/va_x3_arguments.rs:8:5
+  |
+8 |     #[min_length]
+  |     ^^^^^^^^^^^^^
+
+error: `#[max_length]` takes a number: `#[max_length(100)]`
+  --> tests/ui/va_x3_arguments.rs:10:5
+   |
+10 |     #[max_length()]
+   |     ^^^^^^^^^^^^^^^
+
+error: `#[length]` takes two numbers: `#[length(2, 50)]`
+  --> tests/ui/va_x3_arguments.rs:12:5
+   |
+12 |     #[length(2)]
+   |     ^^^^^^^^^^^^
+
+error: `#[matches]` takes a pattern in quotes: `#[matches("^[a-z]+$")]`
+  --> tests/ui/va_x3_arguments.rs:14:5
+   |
+14 |     #[matches]
+   |     ^^^^^^^^^^
+
+error: `#[is_in]` takes a list of texts: `#[is_in(["red", "blue"])]`
+  --> tests/ui/va_x3_arguments.rs:16:5
+   |
+16 |     #[is_in]
+   |     ^^^^^^^^
+
+error: `#[min]` takes a number: `#[min(1)]`
+  --> tests/ui/va_x3_arguments.rs:18:5
+   |
+18 |     #[min]
+   |     ^^^^^^
+
+error: `#[max]` takes a number: `#[max(100)]`
+  --> tests/ui/va_x3_arguments.rs:20:5
+   |
+20 |     #[max(message = "too big")]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[array_min_size]` takes a number: `#[array_min_size(1)]`
+  --> tests/ui/va_x3_arguments.rs:22:5
+   |
+22 |     #[array_min_size]
+   |     ^^^^^^^^^^^^^^^^^
+
+error: `#[array_max_size]` takes a number: `#[array_max_size(50)]`
+  --> tests/ui/va_x3_arguments.rs:24:5
+   |
+24 |     #[array_max_size]
+   |     ^^^^^^^^^^^^^^^^^
+
+error: `#[validate_by]` takes a function and a message: `#[validate_by(is_even, "count must be even")]`
+  --> tests/ui/va_x3_arguments.rs:26:5
+   |
+26 |     #[validate_by(check)]
+   |     ^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[min_length]` takes a number: `#[min_length(8)]`
+  --> tests/ui/va_x3_arguments.rs:28:5
+   |
+28 |     #[min_length = 3]
+   |     ^^^^^^^^^^^^^^^^^

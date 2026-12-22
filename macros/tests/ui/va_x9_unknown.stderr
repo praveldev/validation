@@ -1,0 +1,24 @@
+error: cannot find attribute `is_emial` in this scope
+ --> tests/ui/va_x9_unknown.rs:8:7
+  |
+8 |     #[is_emial]
+  |       ^^^^^^^^
+  |
+help: a derive helper attribute with a similar name exists
+  |
+8 -     #[is_emial]
+8 +     #[is_email]
+  |
+help: the derive macro `Validate` accepts the similarly named `is_email` attribute
+  |
+8 -     #[is_emial]
+8 +     #[is_email]
+  |
+
+error: cannot find attribute `is_email` in this scope
+  --> tests/ui/va_x9_unknown.rs:14:7
+   |
+14 |     #[is_email]
+   |       ^^^^^^^^
+   |
+   = note: `is_email` is an attribute that can be used by the derive macro `Validate`, you might be missing a `derive` attribute

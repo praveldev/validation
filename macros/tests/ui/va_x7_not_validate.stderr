@@ -1,0 +1,64 @@
+error[E0277]: the trait bound `Address: Validate` is not satisfied
+  --> tests/ui/va_x7_not_validate.rs:12:14
+   |
+12 |     address: Address,
+   |              ^^^^^^^
+   |              |
+   |              unsatisfied trait bound
+   |              required by a bound introduced by this call
+   |
+help: the trait `Validate` is not implemented for `Address`
+  --> tests/ui/va_x7_not_validate.rs:6:1
+   |
+ 6 | struct Address;
+   | ^^^^^^^^^^^^^^
+   = help: the following other types implement trait `Validate`:
+             Arc<T>
+             BTreeMap<K, V>
+             BTreeSet<T>
+             Box<T>
+             Dto
+             HashMap<K, V, S>
+             HashSet<T, S>
+             Option<T>
+           and $N others
+note: required by a bound in `Rules::nested`
+  --> $WORKSPACE/src/rules.rs
+   |
+   | impl Rules {
+...
+   |     pub fn nested<T: Validate + ?Sized>(&mut self, name: &str, value: &T) -> &mut Self {
+   |                      ^^^^^^^^ required by this bound in `Rules::nested`
+
+error[E0277]: the trait bound `Address: Validate` is not satisfied
+  --> tests/ui/va_x7_not_validate.rs:14:15
+   |
+14 |     previous: Vec<Address>,
+   |               ---^^^^^^^^^
+   |               |
+   |               unsatisfied trait bound
+   |               required by a bound introduced by this call
+   |
+help: the trait `Validate` is not implemented for `Address`
+  --> tests/ui/va_x7_not_validate.rs:6:1
+   |
+ 6 | struct Address;
+   | ^^^^^^^^^^^^^^
+   = help: the following other types implement trait `Validate`:
+             Arc<T>
+             BTreeMap<K, V>
+             BTreeSet<T>
+             Box<T>
+             Dto
+             HashMap<K, V, S>
+             HashSet<T, S>
+             Option<T>
+           and $N others
+   = note: required for `Vec<Address>` to implement `Validate`
+note: required by a bound in `Rules::nested`
+  --> $WORKSPACE/src/rules.rs
+   |
+   | impl Rules {
+...
+   |     pub fn nested<T: Validate + ?Sized>(&mut self, name: &str, value: &T) -> &mut Self {
+   |                      ^^^^^^^^ required by this bound in `Rules::nested`

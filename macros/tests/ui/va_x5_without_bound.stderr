@@ -1,0 +1,21 @@
+error[E0277]: the trait bound `T: Validate` is not satisfied
+ --> tests/ui/va_x5_without_bound.rs:9:12
+  |
+9 |     items: Vec<T>,
+  |            ---^^^
+  |            |
+  |            the trait `Validate` is not implemented for `T`
+  |            required by a bound introduced by this call
+  |
+  = note: required for `Vec<T>` to implement `Validate`
+note: required by a bound in `Rules::nested`
+ --> $WORKSPACE/src/rules.rs
+  |
+  | impl Rules {
+...
+  |     pub fn nested<T: Validate + ?Sized>(&mut self, name: &str, value: &T) -> &mut Self {
+  |                      ^^^^^^^^ required by this bound in `Rules::nested`
+help: consider restricting type parameter `T` with trait `Validate`
+  |
+7 | struct Page<T: pravel_validation::Validate> {
+  |              +++++++++++++++++++++++++++++

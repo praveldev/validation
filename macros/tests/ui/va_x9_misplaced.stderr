@@ -1,0 +1,17 @@
+error: `#[is_not_empty]` is a rule for a field. Put it on one
+ --> tests/ui/va_x9_misplaced.rs:7:1
+  |
+7 | #[is_not_empty]
+  | ^^^^^^^^^^^^^^^
+
+error: `#[validate_nested]` is a rule for a field. Put it on one
+ --> tests/ui/va_x9_misplaced.rs:8:1
+  |
+8 | #[validate_nested]
+  | ^^^^^^^^^^^^^^^^^^
+
+error: a struct has no items. Remove `each`
+ --> tests/ui/va_x9_misplaced.rs:9:3
+  |
+9 | #[validate_by(check, "no", each)]
+  |   ^^^^^^^^^^^

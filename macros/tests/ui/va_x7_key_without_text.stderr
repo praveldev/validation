@@ -1,0 +1,61 @@
+error[E0277]: `Currency` doesn't implement `std::fmt::Display`
+   --> tests/ui/va_x7_key_without_text.rs:22:13
+    |
+ 22 |     prices: HashMap<Currency, Price>,
+    |             -------^^^^^^^^^^^^^^^^^
+    |             |
+    |             unsatisfied trait bound
+    |             required by a bound introduced by this call
+    |
+help: the trait `std::fmt::Display` is not implemented for `Currency`
+   --> tests/ui/va_x7_key_without_text.rs:9:1
+    |
+  9 | struct Currency;
+    | ^^^^^^^^^^^^^^^
+help: the trait `Validate` is conditionally implemented for `HashMap<K, V, S>`
+   --> $PRAVEL/crates/common/src/validation.rs:111:1
+    |
+111 | impl<K: Display, V: Validate, S: BuildHasher> Validate for HashMap<K, V, S> {
+    | ^^^^^^^^-------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         |
+    |         unsatisfied requirement introduced here: `Currency: std::fmt::Display`
+    = note: required for `HashMap<Currency, Price>` to implement `Validate`
+note: required by a bound in `Rules::nested`
+   --> $WORKSPACE/src/rules.rs
+    |
+    | impl Rules {
+...
+    |     pub fn nested<T: Validate + ?Sized>(&mut self, name: &str, value: &T) -> &mut Self {
+    |                      ^^^^^^^^ required by this bound in `Rules::nested`
+
+error[E0277]: `Currency` doesn't implement `std::fmt::Display`
+   --> tests/ui/va_x7_key_without_text.rs:24:16
+    |
+ 24 |     countries: BTreeMap<String, HashMap<Currency, Price>>,
+    |                --------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                |
+    |                unsatisfied trait bound
+    |                required by a bound introduced by this call
+    |
+help: the trait `std::fmt::Display` is not implemented for `Currency`
+   --> tests/ui/va_x7_key_without_text.rs:9:1
+    |
+  9 | struct Currency;
+    | ^^^^^^^^^^^^^^^
+help: the trait `Validate` is conditionally implemented for `BTreeMap<K, V>`
+   --> $PRAVEL/crates/common/src/validation.rs:104:1
+    |
+104 | impl<K: Display, V: Validate> Validate for BTreeMap<K, V> {
+    | ^^^^^^^^^^^^^^^^^^^^--------^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                     |
+    |                     unsatisfied requirement introduced here: `HashMap<Currency, Price>: Validate`
+    = note: required for `HashMap<Currency, Price>` to implement `Validate`
+    = note: 1 redundant requirement hidden
+    = note: required for `BTreeMap<String, HashMap<Currency, Price>>` to implement `Validate`
+note: required by a bound in `Rules::nested`
+   --> $WORKSPACE/src/rules.rs
+    |
+    | impl Rules {
+...
+    |     pub fn nested<T: Validate + ?Sized>(&mut self, name: &str, value: &T) -> &mut Self {
+    |                      ^^^^^^^^ required by this bound in `Rules::nested`

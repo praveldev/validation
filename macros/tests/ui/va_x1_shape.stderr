@@ -1,0 +1,17 @@
+error: `Validate` is derived for a struct with named fields. For this type, implement `pravel::Validate` by hand
+ --> tests/ui/va_x1_shape.rs:7:6
+  |
+7 | enum Kind {
+  |      ^^^^
+
+error: `Validate` is derived for a struct with named fields. For this type, implement `pravel::Validate` by hand
+  --> tests/ui/va_x1_shape.rs:14:7
+   |
+14 | union Raw {
+   |       ^^^
+
+error: `Validate` is derived for a struct with named fields. For this type, implement `pravel::Validate` by hand
+  --> tests/ui/va_x1_shape.rs:21:8
+   |
+21 | struct Id(#[min(1)] i64);
+   |        ^^

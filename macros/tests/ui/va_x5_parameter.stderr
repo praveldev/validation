@@ -1,0 +1,17 @@
+error: pravel cannot tell whether `T` has rules. Add `#[validate_nested]` and `T: Validate`, or `#[validate_nested(skip)]`
+ --> tests/ui/va_x5_parameter.rs:8:12
+  |
+8 |     items: Vec<T>,
+  |            ^^^^^^
+
+error: pravel cannot tell whether `T` has rules. Add `#[validate_nested]` and `T: Validate`, or `#[validate_nested(skip)]`
+ --> tests/ui/va_x5_parameter.rs:9:12
+  |
+9 |     first: Option<Box<T>>,
+  |            ^^^^^^^^^^^^^^
+
+error: pravel cannot tell whether `N` has rules. Add `#[validate_nested]` and `N: Validate`, or `#[validate_nested(skip)]`
+  --> tests/ui/va_x5_parameter.rs:10:10
+   |
+10 |     raw: [u8; N],
+   |          ^^^^^^^

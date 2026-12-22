@@ -1,0 +1,41 @@
+error: the type of the field says this already. Remove `#[is_string]`
+ --> tests/ui/va_x2_type_decorators.rs:8:5
+  |
+8 |     #[is_string]
+  |     ^^^^^^^^^^^^
+
+error: the type of the field says this already. Remove `#[is_int]`
+  --> tests/ui/va_x2_type_decorators.rs:10:5
+   |
+10 |     #[is_int]
+   |     ^^^^^^^^^
+
+error: the type of the field says this already. Remove `#[is_number]`
+  --> tests/ui/va_x2_type_decorators.rs:12:5
+   |
+12 |     #[is_number]
+   |     ^^^^^^^^^^^^
+
+error: the type of the field says this already. Remove `#[is_boolean]`
+  --> tests/ui/va_x2_type_decorators.rs:14:5
+   |
+14 |     #[is_boolean]
+   |     ^^^^^^^^^^^^^
+
+error: the type of the field says this already. Remove `#[is_array]`
+  --> tests/ui/va_x2_type_decorators.rs:16:5
+   |
+16 |     #[is_array]
+   |     ^^^^^^^^^^^
+
+error: the type of the field says this already. Remove `#[is_enum]`
+  --> tests/ui/va_x2_type_decorators.rs:18:5
+   |
+18 |     #[is_enum]
+   |     ^^^^^^^^^^
+
+error: write `Option<..>` as the type and remove `#[is_optional]`
+  --> tests/ui/va_x2_type_decorators.rs:20:5
+   |
+20 |     #[is_optional]
+   |     ^^^^^^^^^^^^^^

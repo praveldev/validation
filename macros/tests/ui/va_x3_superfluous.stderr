@@ -1,0 +1,89 @@
+error: `#[is_not_empty]` takes no value: `#[is_not_empty]`
+ --> tests/ui/va_x3_superfluous.rs:8:20
+  |
+8 |     #[is_not_empty(true)]
+  |                    ^^^^
+
+error: `#[is_email]` takes no value: `#[is_email]`
+  --> tests/ui/va_x3_superfluous.rs:10:16
+   |
+10 |     #[is_email("a@b.c")]
+   |                ^^^^^^^
+
+error: `#[is_url]` takes no value: `#[is_url]`
+  --> tests/ui/va_x3_superfluous.rs:12:14
+   |
+12 |     #[is_url(1)]
+   |              ^
+
+error: `#[is_uuid]` takes no value: `#[is_uuid]`
+  --> tests/ui/va_x3_superfluous.rs:14:15
+   |
+14 |     #[is_uuid(4)]
+   |               ^
+
+error: `#[is_positive]` takes no value: `#[is_positive]`
+  --> tests/ui/va_x3_superfluous.rs:16:19
+   |
+16 |     #[is_positive(1)]
+   |                   ^
+
+error: `#[array_not_empty]` takes no value: `#[array_not_empty]`
+  --> tests/ui/va_x3_superfluous.rs:18:23
+   |
+18 |     #[array_not_empty(1)]
+   |                       ^
+
+error: `#[min_length]` takes a number: `#[min_length(8)]`
+  --> tests/ui/va_x3_superfluous.rs:20:21
+   |
+20 |     #[min_length(1, 2)]
+   |                     ^
+
+error: `#[array_unique]` takes nothing, or a function that returns the key of an item: `#[array_unique(|item| item.id)]`
+  --> tests/ui/va_x3_superfluous.rs:22:27
+   |
+22 |     #[array_unique(first, second)]
+   |                           ^^^^^^
+
+error: `#[validate_by]` takes a function and a message: `#[validate_by(is_even, "count must be even")]`
+  --> tests/ui/va_x3_superfluous.rs:24:37
+   |
+24 |     #[validate_by(check, "message", "more")]
+   |                                     ^^^^^^
+
+error: a rule has no option `always`. Besides its values, it takes `each` and `message = ".."`
+  --> tests/ui/va_x3_superfluous.rs:26:14
+   |
+26 |     #[min(1, always = true)]
+   |              ^^^^^^
+
+error: `each` is given twice
+  --> tests/ui/va_x3_superfluous.rs:28:20
+   |
+28 |     #[min(1, each, each)]
+   |                    ^^^^
+
+error: `message` is given twice
+  --> tests/ui/va_x3_superfluous.rs:30:29
+   |
+30 |     #[min(1, message = "a", message = "b")]
+   |                             ^^^^^^^
+
+error: the message is the second value. Remove `message =`
+  --> tests/ui/va_x3_superfluous.rs:32:26
+   |
+32 |     #[validate_by(check, message = "no")]
+   |                          ^^^^^^^
+
+error: `#[validate_nested]` takes nothing or `skip`. The items of a list are validated without `each`
+  --> tests/ui/va_x3_superfluous.rs:34:5
+   |
+34 |     #[validate_nested(each)]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[validate_nested]` is given twice
+  --> tests/ui/va_x3_superfluous.rs:37:5
+   |
+37 |     #[validate_nested(skip)]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^

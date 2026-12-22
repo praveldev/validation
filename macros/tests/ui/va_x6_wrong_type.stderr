@@ -1,0 +1,210 @@
+error[E0277]: `i64` is not a text
+ --> tests/ui/va_x6_wrong_type.rs:9:12
+  |
+6 | #[derive(Validate)]
+  |          -------- in this derive macro expansion
+...
+9 |     count: i64,
+  |            ^^^ this rule checks a text
+  |
+  = help: the trait `AsText` is not implemented for `i64`
+  = note: this rule checks a text. For another type, use `#[validate_by(function, "message")]`
+  = help: the following other types implement trait `AsText`:
+            &T
+            Box<str>
+            Cow<'_, str>
+            Option<T>
+            String
+            str
+note: required by a bound in `pravel_validation::rules::text::<impl Property<'_, T>>::min_length`
+ --> $WORKSPACE/src/rules/text.rs
+  |
+  | impl<T: ?Sized> Property<'_, T> {
+...
+  |     pub fn min_length(self, min: usize) -> Self
+  |     where
+  |         T: AsText,
+  |            ^^^^^^ required by this bound in `pravel_validation::rules::text::<impl Property<'_, T>>::min_length`
+  = note: this error originates in the derive macro `Validate` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `String` is not a number
+  --> tests/ui/va_x6_wrong_type.rs:11:11
+   |
+ 6 | #[derive(Validate)]
+   |          -------- in this derive macro expansion
+...
+11 |     name: String,
+   |           ^^^^^^ this rule checks a number
+   |
+   = help: the trait `AsNumber` is not implemented for `String`
+   = note: this rule checks a number. For another type, use `#[validate_by(function, "message")]`
+   = help: the following other types implement trait `AsNumber`:
+             Option<f32>
+             Option<f64>
+             Option<i128>
+             Option<i16>
+             Option<i32>
+             Option<i64>
+             Option<i8>
+             Option<isize>
+           and $N others
+   = note: this error originates in the derive macro `Validate` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `String` is not a list
+  --> tests/ui/va_x6_wrong_type.rs:13:12
+   |
+ 6 | #[derive(Validate)]
+   |          -------- in this derive macro expansion
+...
+13 |     title: String,
+   |            ^^^^^^ this rule checks a list
+   |
+   = help: the trait `AsItems` is not implemented for `String`
+   = note: this rule checks a list. For another type, use `#[validate_by(function, "message")]`
+help: the following other types implement trait `AsItems`
+  --> $WORKSPACE/src/values.rs
+   |
+   | impl<T> AsItems for [T] {
+   | ^^^^^^^^^^^^^^^^^^^^^^^ `[T]`
+...
+   | impl<T> AsItems for Vec<T> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^ `Vec<T>`
+...
+   | impl<T, const N: usize> AsItems for [T; N] {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `[T; N]`
+...
+   | impl<L: AsItems> AsItems for Option<L> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Option<L>`
+note: required by a bound in `pravel_validation::rules::list::<impl Property<'r, T>>::array_not_empty`
+  --> $WORKSPACE/src/rules/list.rs
+   |
+   | impl<'r, T: ?Sized> Property<'r, T> {
+...
+   |     pub fn array_not_empty(self) -> Self
+   |     where
+   |         T: AsItems,
+   |            ^^^^^^^ required by this bound in `pravel_validation::rules::list::<impl Property<'r, T>>::array_not_empty`
+   = note: this error originates in the derive macro `Validate` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `Vec<String>` is not a text
+  --> tests/ui/va_x6_wrong_type.rs:15:13
+   |
+ 6 | #[derive(Validate)]
+   |          -------- in this derive macro expansion
+...
+15 |     emails: Vec<String>,
+   |             ^^^ this rule checks a text
+   |
+   = help: the trait `AsText` is not implemented for `Vec<String>`
+   = note: this rule checks a text. For another type, use `#[validate_by(function, "message")]`
+   = help: the following other types implement trait `AsText`:
+             &T
+             Box<str>
+             Cow<'_, str>
+             Option<T>
+             String
+             str
+note: required by a bound in `pravel_validation::rules::text::<impl Property<'_, T>>::is_email`
+  --> $WORKSPACE/src/rules/text.rs
+   |
+   | impl<T: ?Sized> Property<'_, T> {
+...
+   |     pub fn is_email(self) -> Self
+   |     where
+   |         T: AsText,
+   |            ^^^^^^ required by this bound in `pravel_validation::rules::text::<impl Property<'_, T>>::is_email`
+   = note: this error originates in the derive macro `Validate` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `String` is not a list
+  --> tests/ui/va_x6_wrong_type.rs:17:13
+   |
+ 6 | #[derive(Validate)]
+   |          -------- in this derive macro expansion
+...
+17 |     single: String,
+   |             ^^^^^^ this rule checks a list
+   |
+   = help: the trait `AsItems` is not implemented for `String`
+   = note: this rule checks a list. For another type, use `#[validate_by(function, "message")]`
+help: the following other types implement trait `AsItems`
+  --> $WORKSPACE/src/values.rs
+   |
+   | impl<T> AsItems for [T] {
+   | ^^^^^^^^^^^^^^^^^^^^^^^ `[T]`
+...
+   | impl<T> AsItems for Vec<T> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^ `Vec<T>`
+...
+   | impl<T, const N: usize> AsItems for [T; N] {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `[T; N]`
+...
+   | impl<L: AsItems> AsItems for Option<L> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Option<L>`
+note: required by a bound in `Rules::each`
+  --> $WORKSPACE/src/rules.rs
+   |
+   | impl Rules {
+...
+   |     pub fn each<'r, L: AsItems + ?Sized>(
+   |                        ^^^^^^^ required by this bound in `Rules::each`
+   = note: this error originates in the derive macro `Validate` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `f64: Eq` is not satisfied
+  --> tests/ui/va_x6_wrong_type.rs:19:13
+   |
+ 6 | #[derive(Validate)]
+   |          -------- in this derive macro expansion
+...
+19 |     prices: Vec<f64>,
+   |             ^^^ the trait `Eq` is not implemented for `f64`
+   |
+   = help: the following other types implement trait `Eq`:
+             i128
+             i16
+             i32
+             i64
+             i8
+             isize
+             u128
+             u16
+           and $N others
+note: required by a bound in `pravel_validation::rules::list::<impl Property<'r, T>>::array_unique`
+  --> $WORKSPACE/src/rules/list.rs
+   |
+   | impl<'r, T: ?Sized> Property<'r, T> {
+...
+   |     pub fn array_unique(self) -> Self
+...
+   |         T::Item: Eq + Hash + 'r,
+   |                  ^^ required by this bound in `pravel_validation::rules::list::<impl Property<'r, T>>::array_unique`
+   = note: this error originates in the derive macro `Validate` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `f64: Hash` is not satisfied
+  --> tests/ui/va_x6_wrong_type.rs:19:13
+   |
+ 6 | #[derive(Validate)]
+   |          -------- in this derive macro expansion
+...
+19 |     prices: Vec<f64>,
+   |             ^^^ the trait `Hash` is not implemented for `f64`
+   |
+   = help: the following other types implement trait `Hash`:
+             i128
+             i16
+             i32
+             i64
+             i8
+             isize
+             u128
+             u16
+           and $N others
+note: required by a bound in `pravel_validation::rules::list::<impl Property<'r, T>>::array_unique`
+  --> $WORKSPACE/src/rules/list.rs
+   |
+   | impl<'r, T: ?Sized> Property<'r, T> {
+...
+   |     pub fn array_unique(self) -> Self
+...
+   |         T::Item: Eq + Hash + 'r,
+   |                       ^^^^ required by this bound in `pravel_validation::rules::list::<impl Property<'r, T>>::array_unique`
+   = note: this error originates in the derive macro `Validate` (in Nightly builds, run with -Z macro-backtrace for more info)

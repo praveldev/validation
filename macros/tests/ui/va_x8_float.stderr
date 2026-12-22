@@ -1,0 +1,31 @@
+error[E0308]: mismatched types
+ --> tests/ui/va_x8_float.rs:8:11
+  |
+8 |     #[min(1)]
+  |           ^ expected `f64`, found integer
+9 |     price: f64,
+  |            --- arguments to this method are incorrect
+  |
+note: method defined here
+ --> $WORKSPACE/src/rules/number.rs
+  |
+  |     pub fn min(self, min: T::Number) -> Self
+  |            ^^^
+note: the `min` call is resolved to the method in `pravel_validation::rules::number::<impl pravel_validation::Property<'_, T>>`, shadowing the methods of the same name on `std::cmp::Ord`
+ --> tests/ui/va_x8_float.rs:9:12
+  |
+6 | #[derive(Validate)]
+  |          -------- in this derive macro expansion
+...
+9 |     price: f64,
+  |            ^^^ refers to `pravel_validation::rules::number::<impl pravel_validation::Property<'_, T>>::min`
+  = note: this error originates in the derive macro `Validate` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: use a float literal
+  |
+8 |     #[min(1.0)]
+  |            ++
+help: you might have meant to call the other method; you can use the fully-qualified path to call it explicitly
+  |
+9 -     price: f64,
+9 +     price: <_ as std::cmp::Ord>::min(, ,
+  |
