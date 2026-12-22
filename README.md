@@ -1,4 +1,4 @@
-![Pravel Validation: rules for a DTO, as attributes on its fields](assets/banner.png)
+![Pravel Validation: rules for a DTO, as attributes on its fields](https://raw.githubusercontent.com/praveldev/validation/main/assets/banner.png)
 
 # Pravel Validation
 
@@ -6,7 +6,7 @@
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange.svg)](Cargo.toml)
 
-> **Status: in development and not ready for production.** `pravel-validation` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. It is not on crates.io, and its API may change before 1.0.
+> **Status: in development and not ready for production.** `pravel-validation` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. Its API may change before 1.0.
 
 Every Rust block on this page compiles and runs as a doctest.
 
@@ -86,7 +86,7 @@ Differences:
 `pravel-validation` writes `impl Validate` from attributes named as the decorators of `class-validator`.
 
 ```toml
-pravel-validation = { git = "https://github.com/praveldev/validation" }
+pravel-validation = "0.1.0"
 ```
 
 NestJS:

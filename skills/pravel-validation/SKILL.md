@@ -8,8 +8,8 @@ description: "Validation for Pravel (Rust) DTOs, the counterpart of class-valida
 ## Install
 
 ```toml
-pravel = { git = "https://github.com/praveldev/pravel" }
-pravel-validation = { git = "https://github.com/praveldev/validation" }
+pravel = "0.1.0"
+pravel-validation = "0.1.0"
 serde = { version = "1", features = ["derive"] }
 ```
 
